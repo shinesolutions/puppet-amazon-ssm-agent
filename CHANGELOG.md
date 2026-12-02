@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documented the known issues found on Amazon Linux 2023 in README.md
 
 ### Changed
+- Bump nokogiri from 1.19.4 to 1.19.5 (#43)
 - Bump activesupport from 8.1.4 to 8.1.4.1 (#32)
 - Bump addressable from 2.9.0 to 2.9.1 (#34)
 - Skip Dependency Review for the changelog-only commit the Dependabot Changelog workflow pushes, which already ran on Dependabot's own commit
