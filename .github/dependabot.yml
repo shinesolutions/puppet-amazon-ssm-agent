@@ -1,8 +1,6 @@
 ---
-# Ruby gems: security updates only, grouped into one pull request.
-# GitHub Actions: security updates grouped, plus weekly grouped version
-# updates (minor and patch together, majors separately), each held back
-# until the release is 7 days old.
+# Dependabot raises security updates only, grouped into one pull request per
+# ecosystem: routine version updates are handled by Renovate.
 version: 2
 updates:
   - package-ecosystem: bundler
@@ -23,11 +21,10 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-    # Wait 7 days after a release before proposing it, so a compromised
-    # release is likely to be caught and pulled first
-    cooldown:
-      default-days: 7
+      interval: daily
+    # Turns off routine version updates; security updates are not affected
+    # and are raised when a new alert is found
+    open-pull-requests-limit: 0
     commit-message:
       prefix: deps
     labels:
@@ -36,11 +33,3 @@ updates:
       github-actions-security-updates:
         applies-to: security-updates
         patterns: ['*']
-      github-actions-minor-and-patch:
-        applies-to: version-updates
-        patterns: ['*']
-        update-types: [minor, patch]
-      github-actions-major:
-        applies-to: version-updates
-        patterns: ['*']
-        update-types: [major]
